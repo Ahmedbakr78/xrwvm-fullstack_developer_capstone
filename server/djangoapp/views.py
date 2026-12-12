@@ -96,6 +96,8 @@ def get_dealer_details(request, dealer_id):
     if dealer_id:
         endpoint = "/fetchDealer/" + str(dealer_id)
         dealer = get_request(endpoint)
+        if isinstance(dealer, list) and dealer:
+            dealer = dealer[0]
         return JsonResponse({"status": 200, "dealer": dealer})
     return JsonResponse({"status": 400, "dealer": None})
 
