@@ -1,4 +1,6 @@
-# Full Stack Application Development Capstone - Cars Dealership
+# fullstack_developer_capstone - Full Stack Application Development Capstone (Cars Dealership)
+
+Project name: **fullstack_developer_capstone** (Full Stack Application Development Capstone).
 
 A full-stack web application for Best Cars, a national car dealership network.
 Users can browse dealerships by state, read dealer reviews, and logged-in users

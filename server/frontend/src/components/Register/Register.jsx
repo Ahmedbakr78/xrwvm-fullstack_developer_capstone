@@ -72,7 +72,7 @@ const Register = () => {
           <input type="password" className="input_field" placeholder="Password" onChange={(e) => setPassword(e.target.value)} />
         </div>
         <div>
-          <input className="action_button" type="submit" value="Sign Up" />
+          <input className="action_button" type="submit" value="Register" />
         </div>
       </form>
     </div>
