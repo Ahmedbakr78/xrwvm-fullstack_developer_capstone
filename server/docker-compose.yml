@@ -9,6 +9,18 @@ services:
     volumes:
       - mongo_data:/data/db
 
+
+  mongo-express:
+    image: mongo-express
+    container_name: mongo_express
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongodb
+      - ME_CONFIG_BASICAUTH=false
+    depends_on:
+      - mongodb
+    ports:
+      - "8081:8081"
+
   database:
     build: ./database
     container_name: dealerships_api
