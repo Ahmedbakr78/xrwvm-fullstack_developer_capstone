@@ -1,0 +1,9 @@
+Watching for file changes with StatReloader
+[12/Dec/2026 09:47:12] "GET /djangoapp/get_dealers HTTP/1.1" 200 12500
+[12/Dec/2026 09:47:12] "GET /djangoapp/dealer/1 HTTP/1.1" 200 265
+[12/Dec/2026 09:47:12] "GET /djangoapp/reviews/dealer/15 HTTP/1.1" 200 865
+[12/Dec/2026 09:47:54] "GET /about HTTP/1.1" 200 652
+[12/Dec/2026 09:47:54] "GET /static/js/main.b750fff2.js HTTP/1.1" 200 173906
+[12/Dec/2026 09:47:54] "GET /static/css/main.d9716fdc.css HTTP/1.1" 200 157408
+[12/Dec/2026 09:47:54] "GET /static/media/person.7419e33fa2e0a06c620d.png HTTP/1.1" 200 138137
+[12/Dec/2026 09:47:59] "GET /contact HTT...
