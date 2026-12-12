@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  mongodb:
+    image: mongo:6
+    container_name: dealerships_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  database:
+    build: ./database
+    container_name: dealerships_api
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017
+    depends_on:
+      - mongodb
+    ports:
+      - "3030:3030"
+
+  sentiment:
+    build: ./djangoapp/microservices
+    container_name: sentiment_analyzer
+    ports:
+      - "5050:5050"
+
+  djangoapp:
+    build: .
+    container_name: djangoapp
+    environment:
+      - backend_url=http://database:3030
+      - sentiment_analyzer_url=http://sentiment:5050/
+    depends_on:
+      - database
+      - sentiment
+    ports:
+      - "8000:8000"
+
+volumes:
+  mongo_data:
