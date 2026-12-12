@@ -1,0 +1,48 @@
+name: Capstone CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Lint and test Django app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        working-directory: server
+        run: pip install -r requirements.txt flake8
+      - name: Lint
+        working-directory: server
+        run: flake8 --max-line-length=120 --exclude=node_modules,migrations,frontend djangoproj djangoapp manage.py
+      - name: Django checks
+        working-directory: server
+        run: python manage.py check
+
+  build:
+    name: Build container image
+    needs: [test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        working-directory: server
+        run: docker build -t xrwvm-djangoapp:${{ github.sha }} .
+
+  deploy:
+    name: Deploy to Kubernetes
+    needs: [test, build]
+    if: success() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy manifests
+        working-directory: server
+        run: |
+          echo "${{ secrets.KUBECONFIG }}" > kubeconfig
+          KUBECONFIG=kubeconfig kubectl apply -f k8s/
